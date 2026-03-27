@@ -1,0 +1,451 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: black;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body::-webkit-scrollbar{
+    display: none;
+}
+
+#cursor{
+    height: 20px;
+    width: 20px;
+    background-color: white;
+    border-radius: 50%;
+    position: fixed;
+    z-index: 99;
+}
+
+#cursor-blur{
+    height: 200px;
+    width: 200px;
+    background-color: white;
+    border-radius: 50%;
+    position: fixed;
+    filter: blur(80px);
+    z-index: 9;
+}
+
+#nav{
+    height: 145px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 150px;
+    gap: 50px;
+    position: fixed;
+    justify-content: space-around;
+    z-index: 99;
+}
+
+#nav img{
+    height: 65px;
+}
+
+#nav h4{
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+video{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    position: fixed;
+    z-index: -1;
+}
+
+#main{
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.37);
+}
+
+#page1{
+    height: 100vh;
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    z-index: 10;
+}
+
+#page1 h1{
+    font-size: 100px;
+    font-weight: 900;
+    position: relative;
+}
+
+#page1 h1::before{
+    content: "STYLE. LOOK. FASHION.";
+    position: absolute;
+    color: black;
+    top: -4px;
+    left: -3px;
+    -webkit-text-stroke: 1px white;
+    z-index: -1;
+}
+
+#page1 h2{
+    font-size: 45px;
+    font-weight: 800;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    color: black;
+    text-shadow: 0 0 10px white,
+               0 0 20px white,
+               0 0 40px white,
+               0 0 80px white;
+    -webkit-text-stroke: 0.6px black;
+}
+
+
+#page1 p{
+    font-size: 40px;
+    font-weight: 600;
+    color: black;
+    text-shadow: 0 0 10px white,
+               0 0 20px white,
+               0 0 40px white,
+               0 0 80px white;
+    -webkit-text-stroke: 0.6px black;
+}
+
+#page2{
+    min-height: 100vh;
+    width: 100%;
+    z-index: 10;
+}
+
+#scroller{
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+#scroller::-webkit-scrollbar{
+    display: none;
+}
+
+#scroller1{
+    display: inline-block;
+    white-space: nowrap;
+    animation-name: scroll;
+    animation-duration: 20s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+#scroller h4{
+    display: inline-block;
+    font-size: 140px;
+    font-weight: 900;
+    color: transparent;
+    margin-right: 60px;
+    transition: all linear 0.4s;
+    -webkit-text-stroke: 2px white;
+}
+
+#scroller h4:hover{
+    color: white;
+}
+
+@keyframes scroll{
+    from{
+        transform: translateX(0);
+    }
+    to{
+        transform: translateX(-100%);
+    }
+}
+
+#about-us{
+    height: 60vh;
+    width: 100%;
+    display: flex;
+    padding: 0 50px;
+    padding-bottom: 30px;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    justify-content: space-between;
+}
+
+#about-us img{
+    height: 300px;
+    object-fit: cover;
+}
+
+#about-us-in{
+    width: 40%;
+    text-align: center;
+}
+
+#about-us-in h3{
+    font-size: 50px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    color: white;
+}
+
+#about-us-in p{
+    font-size: 20px;
+    line-height: 26px;
+    color: white;
+}
+
+#line{
+    height: 10vh;
+    width: 100%;
+    background: linear-gradient(to left bottom,white,black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#line h3{
+    font-size: 40px;
+    font-weight: 900;
+}
+
+#cards-container{
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    position: relative;
+    z-index: 10;
+}
+
+.card{
+    height: 80%;
+    width: 22%;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    transition: all ease 0.6s;
+}
+
+#card1{
+    background-image: url(https://www.puma-catchup.com/wp-content/uploads/2020/07/UNITY-headerpic.jpg);
+}
+
+#card2{
+    background-image: url(https://images.puma.com/image/upload/c_scale,dpr_2,f_auto,q_auto:good,w_378/cms/images/19da2b3bb88bee229893ec5ee82c0aa4444541c1?_a=BAMAK+eA0);
+}
+
+#card3{
+    background-image: url(https://media.fashionnetwork.com/cdn-cgi/image/format=auto/m/9e90/3975/ceb0/3ea5/dbb3/09f6/d30c/4601/0cdf/d75c/d75c.png);
+}
+
+.overlay{
+    height: 100%;
+    width: 100%;
+    background-color: white;
+    padding: 30px;
+    padding-top: 50px;
+    text-align: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all ease 0.6s;
+}
+
+.overlay h4{
+    color: black;
+    font-size: 40px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-bottom: 20px;
+    font-weight: 800;
+
+}
+
+.overlay p{
+    color: black;
+    font-size: 18px;
+}
+
+.card:hover .overlay{
+    opacity: 1;
+}
+
+.card:hover{
+    transform: rotate3d(-1,1,0,20deg);
+}
+
+#page3{
+    height: 70vh;
+    width: 100%;
+    background-color: black;
+    display: flex ;
+    align-items: center;
+    position: relative;
+    justify-content: center;
+}
+
+#page3>p{
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    width: 55%;
+    line-height: 45px;
+    text-align: center;
+}
+
+#page3 img{
+    height: 100px;
+    position: absolute;
+}
+
+#page3 #colon1{
+    left: 18%;
+    top: 20%;
+}
+
+#page3 #colon2{
+    right: 18%;
+    bottom: 30%;
+}
+
+#page4{
+    height: 50vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    position: relative;
+}
+
+.elem{
+    margin-top: 60px;
+    height: 60%;
+    width: 26%;
+    overflow: hidden;
+    border-radius: 20px;
+    position: relative;
+}
+
+.elem h2{
+    height: 100%;
+    width: 100%;
+    background-color: white;
+    display: flex;
+    color: black;
+    font-weight: 800;
+    align-items: center;
+    justify-content: center;
+    transition: all ease 0.5s;
+    font-size: 40px;
+    position: absolute;
+    z-index: 10;
+}
+
+.elem img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    scale: 1.1;
+}
+
+.elem:hover h2{
+    color: transparent;
+    background-color: transparent;
+}
+
+.elem:hover img{
+    scale: 1;
+}
+
+#page4 h1{
+    font-size: 100px;
+    position: absolute;
+    top: 0;
+    font-weight: 900;
+    color: black;
+    -webkit-text-stroke: 2px white;
+}
+
+#footer{
+    height: 40vh;
+    width: 100%;
+    background: linear-gradient(to left bottom,white,black);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#footer>img{
+    position: absolute;
+    left: 0;
+    height: 100%;
+    z-index: 0;
+}
+
+#f1 img{
+    height: 100px;
+}
+
+#f1,#f2,#f3,#f4,#f5{
+    width: fit-content;
+    position: relative;
+    z-index: 2;
+    margin-left: 60px;
+}
+
+#f2 h3{
+    font-size: 20px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: black;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+#f3 h3{
+    font-size: 20px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: black;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+#f4 h3{
+    font-size: 20px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: black;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+#f5{
+    /* background-color: red; */
+    padding-left: 60px;
+    padding-bottom: 150px;
+    font-size: 20px;
+}
+
+#logo{
+    /* background-color: red; */
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 22px;
+    font-size: 25px;
+}
